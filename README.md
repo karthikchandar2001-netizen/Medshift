@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MedShift — Verified MBBS Locum & Temporary Duty Marketplace
 
-## Getting Started
+**MedShift** is a full-stack Next.js application connecting **MBBS-graduated doctors** (including NEET-PG / INI-CET aspirants seeking flexible duties) with **verified hospitals, nursing homes, and clinics**—without middlemen, unverified listings, or missed shift opportunities.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Core Capabilities
+
+### 1. Dual Legitimacy Onboarding & RBAC Verification
+- **Hospital / Clinic Portal (`/auth/register/hospital`)**: Captures Facility Name, Type (`CLINIC`, `NURSING_HOME`, `MULTI_SPECIALTY`), City, Full Address, Contact Person & Phone, Clinical Establishment License ID, and license file upload. Starts as `PENDING_VERIFICATION`.
+- **MBBS Doctor Portal (`/auth/register/doctor`)**: Captures Full Name, Phone/Email, City, State Medical Council / NMC Registration Number, Graduation Year, and certificate upload. Starts as `PENDING_VERIFICATION`.
+- **Admin Verification Console (`/admin`)**: Displays pending and verified facilities/doctors with 1-click **Approve (Verify)** and **Reject** actions that immediately notify the user.
+- **Strict Enforcement**:
+  - Only `VERIFIED` hospitals can publish shifts (`POST /api/hospital/shifts` enforces `403` otherwise).
+  - Only `VERIFIED` doctors can claim shifts (`POST /api/doctor/apply` enforces `403` otherwise).
+
+### 2. Live Shift Posting, Filtering & 1-Click Booking
+- **Hospital Shift Dashboard (`/hospital/dashboard`)**: Post temporary duties (title, department, date, start/end time, ₹ INR payout, meals/accommodation, urgent toggle), review verified applicants, and **Confirm Booking**—which marks the shift `FILLED`, removes it from open listings, and sends booking details to the doctor.
+- **Doctor Job Board (`/doctor/jobs`)**: Displays open duties exclusively from `VERIFIED` hospitals with emerald **Verified Facility** badges. Includes filters for **City/Locality**, **Date**, **Department**, **Shift Timing** (`MORNING`, `EVENING`, `NIGHT`, `24HR`), and **Minimum Pay (`₹`)**, plus a **My Applications & Bookings** tab revealing reporting address and verified hospital contact phone upon confirmation.
+
+### 3. Automated "Notify Me" Matching Engine (`lib/matchAlerts.ts`)
+- **Custom Alert Rules (`/doctor/alerts`)**: Doctors can configure multiple active alert rules based on Preferred City, Days of Week (e.g., `WEEKENDS` while studying for PG exams), optional Date Range (`startDate` / `endDate`), Shift Timing (`DAY`, `NIGHT`, `MORNING`, `EVENING`, `24HR`), Minimum Payout (`₹`), and Department.
+- **Real-Time Dispatch**: Whenever a verified hospital publishes a shift, `matchAlertsForShift()` evaluates all active doctor alert rules (safely handling `null`/optional fields), creates in-app `Notification` records (driving the navbar unread badge), and triggers an in-UI simulated SMS/WhatsApp alert banner.
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router), React 19, TypeScript
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/postcss`), Lucide React icons
+- **Database**: SQLite + Prisma ORM (`@prisma/client` v6)
+- **Authentication**: Custom HMAC-SHA256 signed HTTP-only cookie sessions (`medshift_session`) + `bcryptjs` password hashing with `DOCTOR`, `HOSPITAL`, and `ADMIN` RBAC
+
+---
+
+## Project Structure
+
+```text
+├── app/
+│   ├── admin/                  # Admin verification console
+│   ├── api/                    # REST route handlers (auth, admin, hospital, doctor, notifications)
+│   ├── auth/                   # Login & Doctor/Hospital registration pages
+│   ├── doctor/
+│   │   ├── alerts/             # "Notify Me" preference rules UI
+│   │   └── jobs/               # Live shift feed, filters, claim modal & bookings tab
+│   ├── hospital/dashboard/     # Post shifts & confirm doctor bookings
+│   ├── layout.tsx              # Root layout (DemoBar, Navbar, footer)
+│   └── page.tsx                # Landing page
+├── components/
+│   ├── DemoBar.tsx             # 1-click role switcher for local testing
+│   └── Navbar.tsx              # Responsive nav, verification badge, notification bell & SMS banner
+├── lib/
+│   ├── auth.ts                 # Cookie signing, session lookup & bcrypt helpers
+│   ├── matchAlerts.ts          # Alert matching engine (null-safe filter evaluation)
+│   └── prisma.ts               # Singleton Prisma client
+├── prisma/
+│   ├── schema.prisma           # 7 models + 4 enums
+│   └── seed.ts                 # Pre-populated demo dataset
+└── test-verification.ts        # Logic & database verification script
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. **Configure environment**
+   ```bash
+   cp .env.example .env
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Initialize SQLite database & seed sample data**
+   ```bash
+   npx prisma db push
+   npx ts-node --compiler-options "{\"module\":\"CommonJS\"}" prisma/seed.ts
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Run verification & build**
+   ```bash
+   npx ts-node --compiler-options "{\"module\":\"CommonJS\"}" test-verification.ts
+   npm run build
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. **Start the app**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Seeded Demo Accounts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+You can sign in at `/auth/login` or use the top **Interactive Demo Switcher** bar (`NEXT_PUBLIC_ENABLE_DEMO_BAR="true"`):
+
+| Role | Account | Email | Password | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Admin** | MedShift Board | `admin@medshift.org` | `admin123` | `VERIFIED` |
+| **Hospital** | Apollo Speciality Clinic | `apollo@care.org` | `password123` | `VERIFIED` |
+| **Hospital** | LifeLine Emergency Clinic | `lifeline@care.org` | `password123` | `PENDING_VERIFICATION` |
+| **Doctor** | Dr. Rohan Mehta | `doctor.rohan@gmail.com` | `doctor123` | `VERIFIED` |
+| **Doctor** | Dr. Vikram Sen | `doctor.vikram@gmail.com` | `doctor123` | `PENDING_VERIFICATION` |
+
+---
+
+## Notes on Demo/Mock Scope
+- **Document uploads** on registration capture and store the selected filename in the database (without external cloud object storage so the app runs offline/out-of-the-box).
+- **SMS / WhatsApp dispatches** are simulated via the in-app notification banner and notification bell feed rather than an external Twilio/WhatsApp API key.
+- Set `NEXT_PUBLIC_ENABLE_DEMO_BAR="false"` (or omit it in production) to hide the quick role-switcher bar.

@@ -1,0 +1,143 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  DOCTOR
+  HOSPITAL
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING_VERIFICATION
+  VERIFIED
+  REJECTED
+}
+
+enum ShiftStatus {
+  OPEN
+  FILLED
+  CANCELLED
+  COMPLETED
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+model User {
+  id              String           @id @default(uuid())
+  email           String           @unique
+  password        String
+  role            Role
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  hospitalProfile HospitalProfile?
+  doctorProfile   DoctorProfile?
+  notifications   Notification[]
+}
+
+model HospitalProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  facilityName       String
+  facilityType       String             // CLINIC, NURSING_HOME, MULTI_SPECIALTY
+  city               String
+  fullAddress        String
+  contactPerson      String
+  contactPhone       String
+  licenseId          String
+  documentUrl        String?
+  verificationStatus VerificationStatus @default(PENDING_VERIFICATION)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  shifts             Shift[]
+}
+
+model DoctorProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName           String
+  phone              String
+  city               String
+  nmcNumber          String
+  graduationYear     Int
+  licenseUrl         String?
+  verificationStatus VerificationStatus @default(PENDING_VERIFICATION)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  applications       ShiftApplication[]
+  alertPreferences   AlertPreference[]
+  bookedShifts       Shift[]            @relation("BookedDoctor")
+}
+
+model Shift {
+  id                 String             @id @default(uuid())
+  hospitalId         String
+  hospital           HospitalProfile    @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+  title              String
+  department         String             // CASUALTY_ER, GENERAL_OPD, ICU, WARD
+  date               DateTime
+  startTime          String             // e.g. "08:00"
+  endTime            String             // e.g. "16:00"
+  payRate            Float              // INR
+  mealsAccommodation Boolean            @default(false)
+  isUrgent           Boolean            @default(false)
+  status             ShiftStatus        @default(OPEN)
+  bookedDoctorId     String?
+  bookedDoctor       DoctorProfile?     @relation("BookedDoctor", fields: [bookedDoctorId], references: [id], onDelete: SetNull)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  applications       ShiftApplication[]
+  notifications      Notification[]
+}
+
+model ShiftApplication {
+  id        String            @id @default(uuid())
+  shiftId   String
+  shift     Shift             @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  doctorId  String
+  doctor    DoctorProfile     @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  status    ApplicationStatus @default(PENDING)
+  appliedAt DateTime          @default(now())
+
+  @@unique([shiftId, doctorId])
+}
+
+model AlertPreference {
+  id            String        @id @default(uuid())
+  doctorId      String
+  doctor        DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  preferredCity String?
+  minPayRate    Float?
+  shiftType     String?       // DAY, MORNING, EVENING, NIGHT, 24HR
+  daysOfWeek    String?       // Comma-separated: "SAT,SUN" or "WEEKENDS" or specific days
+  startDate     DateTime?     // Optional date range start
+  endDate       DateTime?     // Optional date range end
+  department    String?       // Optional department filter
+  isActive      Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  shiftId   String?
+  shift     Shift?   @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+  isRead    Boolean  @default(false)
+  type      String   @default("SHIFT_ALERT") // SHIFT_ALERT, APPLICATION_ACCEPTED, VERIFICATION_UPDATE
+  createdAt DateTime @default(now())
+}
