@@ -100,14 +100,14 @@ You can sign in at `/auth/login` or use the top **Interactive Demo Switcher** ba
 | Role | Account | Email | Password | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Admin** | MedShift Board | `admin@medshift.org` | `admin123` | `VERIFIED` |
-| **Hospital** | Apollo Speciality Clinic | `apollo@care.org` | `password123` | `VERIFIED` |
-| **Hospital** | LifeLine Emergency Clinic | `lifeline@care.org` | `password123` | `PENDING_VERIFICATION` |
+| **Hospital** | Vardaan Speciality Clinic | `vardaan@care.org` | `password123` | `VERIFIED` |
+| **Hospital** | Prana Emergency Clinic | `prana@care.org` | `password123` | `PENDING_VERIFICATION` |
 | **Doctor** | Dr. Rohan Mehta | `doctor.rohan@gmail.com` | `doctor123` | `VERIFIED` |
 | **Doctor** | Dr. Vikram Sen | `doctor.vikram@gmail.com` | `doctor123` | `PENDING_VERIFICATION` |
 
 ---
 
-## Notes on Demo/Mock Scope
-- **Document uploads** on registration capture and store the selected filename in the database (without external cloud object storage so the app runs offline/out-of-the-box).
-- **SMS / WhatsApp dispatches** are simulated via the in-app notification banner and notification bell feed rather than an external Twilio/WhatsApp API key.
-- Set `NEXT_PUBLIC_ENABLE_DEMO_BAR="false"` (or omit it in production) to hide the quick role-switcher bar.
+## Demo Features
+- **Demo Document Upload:** Registration forms store the selected filename in SQLite (`documentUrl` / `licenseUrl`) without external cloud object storage.
+- **Demo SMS / WhatsApp Alerts:** Matching shift alerts are displayed via an in-app notification bell and a simulated SMS/WhatsApp banner (no external SMS/WhatsApp API is called).
+- **Demo Role Switcher:** Set `NEXT_PUBLIC_ENABLE_DEMO_BAR="false"` (or omit it in production) to hide the quick role-switcher bar.

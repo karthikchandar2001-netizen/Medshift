@@ -91,10 +91,10 @@ export default function LoginPage() {
             </button>
             <button
               type="button"
-              onClick={() => fillQuick('apollo@care.org', 'password123')}
+              onClick={() => fillQuick('vardaan@care.org', 'password123')}
               className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-left hover:bg-emerald-100 transition"
             >
-              <div className="font-bold">Apollo Clinic</div>
+              <div className="font-bold">Vardaan Clinic</div>
               <div className="text-[10px] text-emerald-600">Verified Hospital</div>
             </button>
             <button

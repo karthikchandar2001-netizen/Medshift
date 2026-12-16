@@ -92,20 +92,21 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Simulated SMS / WhatsApp Dispatch Banner */}
+      {/* Demo Feature: Simulated SMS / WhatsApp Dispatch Banner */}
       {showSimulatedSms && (
-        <div className="bg-emerald-900 text-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-medium shadow-md flex items-center justify-between border-b border-emerald-700">
-          <div className="flex items-center gap-2 max-w-4xl truncate">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="bg-emerald-800 text-emerald-200 text-xs uppercase px-2 py-0.5 rounded font-bold tracking-wider">
-              Simulated SMS & WhatsApp Alert
+        <div className="bg-emerald-900 text-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-medium shadow-md flex items-center justify-between gap-3 border-b border-emerald-700">
+          <div className="max-w-7xl mx-auto w-full flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
+            <span className="bg-emerald-800 text-emerald-200 text-[11px] uppercase px-2 py-0.5 rounded font-bold tracking-wider shrink-0">
+              Demo Feature: Simulated SMS &amp; WhatsApp Alert
             </span>
-            <span className="font-semibold text-white truncate">{showSimulatedSms.title}:</span>
-            <span className="text-emerald-100 truncate">{showSimulatedSms.message}</span>
+            <span className="font-semibold text-white">{showSimulatedSms.title}:</span>
+            <span className="text-emerald-100">{showSimulatedSms.message}</span>
           </div>
           <button
             onClick={() => setShowSimulatedSms(null)}
-            className="text-emerald-300 hover:text-white ml-2 p-1 rounded transition"
+            className="text-emerald-300 hover:text-white ml-2 p-1 rounded transition shrink-0"
+            aria-label="Dismiss alert banner"
           >
             <X className="w-4 h-4" />
           </button>

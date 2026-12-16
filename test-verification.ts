@@ -16,7 +16,7 @@ async function runVerificationTests() {
     mealsAccommodation: true,
     isUrgent: true,
     hospital: {
-      facilityName: 'Apollo Speciality Clinic',
+      facilityName: 'Vardaan Speciality Clinic',
       city: 'Bengaluru',
       verificationStatus: 'VERIFIED',
     },
@@ -75,6 +75,10 @@ async function runVerificationTests() {
   console.log('Test 7 (Pending Hospital exists):', !!pendingHosp ? 'PASS' : 'FAIL', pendingHosp?.facilityName);
   console.log('Test 8 (Verified Doctor exists):', !!verifiedDoc ? 'PASS' : 'FAIL', verifiedDoc?.fullName);
   console.log('Test 9 (Pending Doctor exists):', !!pendingDoc ? 'PASS' : 'FAIL', pendingDoc?.fullName);
+
+  if (!match1 || !match2 || match3 || !match4 || !verifiedHosp || !pendingHosp || !verifiedDoc || !pendingDoc) {
+    throw new Error('One or more verification checks failed.');
+  }
 
   console.log('=== ALL LOGIC VERIFICATIONS COMPLETED SUCCESSFULLY ===');
 }

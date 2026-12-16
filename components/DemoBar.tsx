@@ -45,21 +45,21 @@ export default function DemoBar() {
           </button>
 
           <button
-            onClick={() => switchAccount('apollo@care.org', 'password123', '/hospital/dashboard')}
+            onClick={() => switchAccount('vardaan@care.org', 'password123', '/hospital/dashboard')}
             disabled={loadingRole !== null}
             className="px-2.5 py-1 rounded bg-slate-800 hover:bg-teal-900/60 text-emerald-300 border border-slate-700 transition flex items-center gap-1 text-[11px]"
           >
             <Building className="w-3 h-3 text-emerald-400" />
-            <span>Apollo (Verified Hosp)</span>
+            <span>Vardaan (Verified Hosp)</span>
           </button>
 
           <button
-            onClick={() => switchAccount('lifeline@care.org', 'password123', '/hospital/dashboard')}
+            onClick={() => switchAccount('prana@care.org', 'password123', '/hospital/dashboard')}
             disabled={loadingRole !== null}
             className="px-2.5 py-1 rounded bg-slate-800 hover:bg-amber-900/60 text-amber-300 border border-slate-700 transition flex items-center gap-1 text-[11px]"
           >
             <Building className="w-3 h-3 text-amber-400" />
-            <span>LifeLine (Pending Hosp)</span>
+            <span>Prana (Pending Hosp)</span>
           </button>
 
           <button

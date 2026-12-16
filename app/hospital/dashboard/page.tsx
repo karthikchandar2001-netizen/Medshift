@@ -458,10 +458,15 @@ export default function HospitalDashboard() {
                               <div>
                                 <div className="flex items-center gap-2">
                                   <span className="font-bold text-slate-900 text-xs">{app.doctor.fullName}</span>
-                                  {app.doctor.verificationStatus === 'VERIFIED' && (
+                                  {app.doctor.verificationStatus === 'VERIFIED' ? (
                                     <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
                                       <ShieldCheck className="w-3 h-3 text-emerald-600" />
                                       Verified NMC
+                                    </span>
+                                  ) : (
+                                    <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">
+                                      <Clock className="w-3 h-3 text-amber-600" />
+                                      {app.doctor.verificationStatus}
                                     </span>
                                   )}
                                 </div>
@@ -472,11 +477,19 @@ export default function HospitalDashboard() {
 
                               <button
                                 onClick={() => handleConfirmBooking(shift.id, app.doctor.id)}
-                                disabled={confirmingDoctorId === app.doctor.id}
-                                className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-sm transition flex items-center justify-center gap-1"
+                                disabled={
+                                  confirmingDoctorId === app.doctor.id ||
+                                  app.doctor.verificationStatus !== 'VERIFIED' ||
+                                  app.status !== 'PENDING'
+                                }
+                                className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-sm transition flex items-center justify-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
-                                <span>Confirm Booking</span>
+                                <span>
+                                  {app.doctor.verificationStatus !== 'VERIFIED'
+                                    ? 'Unverified Doctor'
+                                    : 'Confirm Booking'}
+                                </span>
                               </button>
                             </div>
                           ))}

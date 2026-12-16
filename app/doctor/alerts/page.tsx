@@ -80,7 +80,7 @@ export default function DoctorAlertsPage() {
       });
 
       if (res.ok) {
-        setSuccessBanner('New alert rule activated! You will receive in-app and simulated WhatsApp notifications whenever a hospital posts a matching duty.');
+        setSuccessBanner('New alert rule activated! Matching shifts will appear in your in-app notification bell and simulated SMS/WhatsApp demo banner.');
         setTimeout(() => setSuccessBanner(null), 5000);
         await fetchAlerts();
       } else {
@@ -130,7 +130,8 @@ export default function DoctorAlertsPage() {
         </h1>
         <p className="text-sm text-slate-600 mt-1 max-w-2xl">
           Studying for NEET-PG or INI-CET? Define custom availability rules (e.g., weekends only, minimum ₹4,000/shift, Night duties).
-          Whenever a verified hospital posts matching shifts, MedShift dispatches in-app notifications and SMS/WhatsApp alerts.
+          Whenever a verified hospital posts matching shifts, MedShift creates in-app notifications and displays a{' '}
+          <span className="font-semibold text-slate-800">Demo Simulated SMS/WhatsApp Alert</span> banner.
         </p>
       </div>
 
@@ -385,7 +386,9 @@ export default function DoctorAlertsPage() {
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>A simulated SMS & WhatsApp dispatch banner alerts you immediately.</span>
+                <span>
+                  A <strong>Demo Feature</strong> simulated SMS &amp; WhatsApp banner previews the alert in-app (no external SMS is sent).
+                </span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />

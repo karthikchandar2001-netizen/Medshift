@@ -167,11 +167,16 @@ export default function RegisterDoctorPage() {
             </div>
           </div>
 
-          {/* Certificate Document Upload Mock */}
+          {/* Certificate Document Upload (Demo Feature) */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              MBBS Degree / State Council Certificate (PDF / Image)
-            </label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-semibold text-slate-700">
+                MBBS Degree / State Council Certificate (PDF / Image)
+              </label>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                Demo Feature
+              </span>
+            </div>
             <label className="block border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-teal-500 transition bg-slate-50 cursor-pointer">
               <input
                 type="file"
@@ -186,9 +191,11 @@ export default function RegisterDoctorPage() {
               />
               <Upload className="w-6 h-6 mx-auto text-slate-400 mb-1" />
               <div className="text-xs font-medium text-slate-700">
-                File Attached: <span className="font-semibold text-teal-600">{formData.licenseFileName}</span>
+                Demo File Attached: <span className="font-semibold text-teal-600">{formData.licenseFileName}</span>
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">Click to select a file or use default mock document</div>
+              <div className="text-[10px] text-slate-400 mt-1">
+                Demo upload only: stores the selected filename in SQLite (files are not uploaded externally)
+              </div>
             </label>
           </div>
 

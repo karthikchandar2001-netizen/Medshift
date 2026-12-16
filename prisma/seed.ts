@@ -29,22 +29,22 @@ async function main() {
   });
   console.log('Created Admin:', admin.email);
 
-  // 2. Verified Hospitals
+  // 2. Verified Hospitals (fictional demo facilities)
   const hospitalUser1 = await prisma.user.create({
     data: {
-      email: 'apollo@care.org',
+      email: 'vardaan@care.org',
       password: passwordHash,
       role: 'HOSPITAL',
       hospitalProfile: {
         create: {
-          facilityName: 'Apollo Speciality Clinic',
+          facilityName: 'Vardaan Speciality Clinic',
           facilityType: 'CLINIC',
           city: 'Bengaluru',
           fullAddress: '#412, 100ft Road, Indiranagar, Bengaluru - 560038',
           contactPerson: 'Dr. Rajesh Sharma (Medical Supdt.)',
           contactPhone: '+91 98765 43210',
           licenseId: 'KA-HOSP-2023-8819',
-          documentUrl: 'license_apollo_cert.pdf',
+          documentUrl: 'license_vardaan_cert.pdf',
           verificationStatus: 'VERIFIED',
         },
       },
@@ -54,19 +54,19 @@ async function main() {
 
   const hospitalUser2 = await prisma.user.create({
     data: {
-      email: 'fortis@care.org',
+      email: 'navjeevan@care.org',
       password: passwordHash,
       role: 'HOSPITAL',
       hospitalProfile: {
         create: {
-          facilityName: 'Fortis Care Nursing Home',
+          facilityName: 'Navjeevan Care Nursing Home',
           facilityType: 'NURSING_HOME',
           city: 'Bengaluru',
           fullAddress: '#88 ITPL Main Road, Whitefield, Bengaluru - 560066',
           contactPerson: 'Sister Mary Joseph (HR Ops)',
           contactPhone: '+91 98450 11223',
           licenseId: 'KA-NH-2022-4412',
-          documentUrl: 'license_fortis_cert.pdf',
+          documentUrl: 'license_navjeevan_cert.pdf',
           verificationStatus: 'VERIFIED',
         },
       },
@@ -76,19 +76,19 @@ async function main() {
 
   const hospitalUser3 = await prisma.user.create({
     data: {
-      email: 'manipal@care.org',
+      email: 'kaveri@care.org',
       password: passwordHash,
       role: 'HOSPITAL',
       hospitalProfile: {
         create: {
-          facilityName: 'Manipal City Hospital',
+          facilityName: 'Kaveri City Hospital',
           facilityType: 'MULTI_SPECIALTY',
           city: 'Bengaluru',
           fullAddress: '#14 8th Cross, Sampige Road, Malleshwaram, Bengaluru - 560003',
           contactPerson: 'Dr. Arvind Swamy (Director Clinical Ops)',
           contactPhone: '+91 97412 88776',
           licenseId: 'KA-MSH-2021-9941',
-          documentUrl: 'license_manipal_cert.pdf',
+          documentUrl: 'license_kaveri_cert.pdf',
           verificationStatus: 'VERIFIED',
         },
       },
@@ -99,19 +99,19 @@ async function main() {
   // 3. Pending Hospital (for admin verification demo)
   const pendingHospitalUser = await prisma.user.create({
     data: {
-      email: 'lifeline@care.org',
+      email: 'prana@care.org',
       password: passwordHash,
       role: 'HOSPITAL',
       hospitalProfile: {
         create: {
-          facilityName: 'LifeLine Emergency Clinic',
+          facilityName: 'Prana Emergency Clinic',
           facilityType: 'CLINIC',
           city: 'Bengaluru',
           fullAddress: '#701 4th Block, 80ft Road, Koramangala, Bengaluru - 560034',
           contactPerson: 'Ramesh Kumar (Facility Admin)',
           contactPhone: '+91 98112 33445',
           licenseId: 'KA-CLINIC-2024-1102',
-          documentUrl: 'lifeline_registration_pending.pdf',
+          documentUrl: 'prana_registration_pending.pdf',
           verificationStatus: 'PENDING_VERIFICATION',
         },
       },
@@ -306,7 +306,7 @@ async function main() {
     data: {
       userId: doctorUser1.id,
       title: 'New Matching Duty: Night Casualty',
-      message: 'Apollo Speciality Clinic posted a Night shift for ₹4,500/shift in Bengaluru matching your alert preferences.',
+      message: 'Vardaan Speciality Clinic posted a Night shift for ₹4,500/shift in Bengaluru matching your alert preferences.',
       type: 'SHIFT_ALERT',
       isRead: false,
     },

@@ -29,10 +29,10 @@ export default function RootLayout({
             <div className="flex items-center gap-2">
               <span className="font-semibold text-slate-800">MedShift India</span>
               <span>•</span>
-              <span>MBBS Locum & Temporary Duty Network</span>
+              <span>MBBS Locum &amp; Temporary Duty Network</span>
             </div>
             <div className="text-slate-400">
-              National Medical Commission (NMC) & Clinical Establishments Act Compliant
+              Verified Locum Shift Scheduling Demo
             </div>
           </div>
         </footer>

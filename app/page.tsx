@@ -163,11 +163,11 @@ export default function Home() {
               <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
                 <div className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  Verified Hospital (Apollo Clinic)
+                  Verified Hospital (Vardaan Clinic)
                 </div>
-                <div className="text-slate-600">Email: <code className="bg-white px-1.5 py-0.5 rounded border">apollo@care.org</code></div>
+                <div className="text-slate-600">Email: <code className="bg-white px-1.5 py-0.5 rounded border">vardaan@care.org</code></div>
                 <div className="text-slate-600">Pass: <code className="bg-white px-1.5 py-0.5 rounded border">password123</code></div>
-                <div className="text-[11px] text-emerald-700 mt-2 font-medium">Post duties & confirm doctor bookings</div>
+                <div className="text-[11px] text-emerald-700 mt-2 font-medium">Post duties &amp; confirm doctor bookings</div>
               </div>
 
               <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
