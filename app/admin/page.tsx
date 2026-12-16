@@ -107,13 +107,13 @@ export default function AdminVerificationPanel() {
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold mb-2 border border-teal-200">
             <ShieldCheck className="w-4 h-4 text-teal-600" />
-            <span>MedShift Board Administration</span>
+            <span>MedShift Demo Admin</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Medical Verification & Credentials Console
+            Verification &amp; Demo Approval Console
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Review and approve State Council NMC IDs & Clinical Establishment licenses
+            Review and approve pending hospital and doctor demo registrations
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export default function AdminVerificationPanel() {
               <Building2 className="w-4 h-4 text-amber-500" />
             </div>
             <div className="text-2xl font-extrabold text-slate-900">{stats.pendingHospitals}</div>
-            <div className="text-[11px] text-amber-600 mt-1 font-medium">Awaiting License Verification</div>
+            <div className="text-[11px] text-amber-600 mt-1 font-medium">Awaiting Demo Admin Approval</div>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -151,7 +151,7 @@ export default function AdminVerificationPanel() {
               <Stethoscope className="w-4 h-4 text-amber-500" />
             </div>
             <div className="text-2xl font-extrabold text-slate-900">{stats.pendingDoctors}</div>
-            <div className="text-[11px] text-amber-600 mt-1 font-medium">Awaiting NMC Verification</div>
+            <div className="text-[11px] text-amber-600 mt-1 font-medium">Awaiting Demo Admin Approval</div>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">

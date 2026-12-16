@@ -14,7 +14,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'NMC Credentials not yet verified. Only VERIFIED doctors can claim locum shifts. Your profile is currently PENDING_VERIFICATION.',
+            'Profile not yet verified. Only VERIFIED doctors can claim locum shifts. Your profile is currently PENDING_VERIFICATION.',
         },
         { status: 403 }
       );
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
         userId: shift.hospital.userId,
         shiftId: shift.id,
         title: `Doctor Applied: ${user.doctorProfile.fullName}`,
-        message: `${user.doctorProfile.fullName} (Verified NMC: ${user.doctorProfile.nmcNumber}) has claimed your shift "${shift.title}". View applicant details to confirm booking.`,
+        message: `${user.doctorProfile.fullName} (Verified Profile: ${user.doctorProfile.nmcNumber}) has claimed your shift "${shift.title}". View applicant details to confirm booking.`,
         type: 'SHIFT_ALERT',
       },
     });

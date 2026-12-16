@@ -66,9 +66,9 @@ export default function RegisterDoctorPage() {
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-800 flex items-start gap-2.5">
           <ShieldCheck className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
           <div>
-            <span className="font-bold">Medical Council Verification Policy:</span> Accounts are initially placed in{' '}
+            <span className="font-bold">Demo Verification Flow:</span> Accounts are initially placed in{' '}
             <code className="bg-amber-100 px-1 py-0.5 rounded font-semibold text-amber-900">PENDING_VERIFICATION</code>{' '}
-            until our medical board verifies your NMC ID. You can set job alerts immediately, and once verified, claim shifts in 1-click.
+            until a MedShift demo admin approves your profile. You can set job alerts immediately, and once approved, claim shifts in 1-click.
           </div>
         </div>
 

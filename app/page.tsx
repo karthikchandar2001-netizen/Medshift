@@ -22,7 +22,7 @@ export default function Home() {
             {/* Tagline Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold mb-6 shadow-sm">
               <ShieldCheck className="w-4 h-4 text-teal-700" />
-              <span>NMC & Clinical Establishment Verified Marketplace</span>
+              <span>Locum Shift Marketplace – Demo</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
@@ -30,8 +30,8 @@ export default function Home() {
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-600 leading-relaxed mb-8 font-normal">
-              Preparing for NEET-PG or INI-CET? Pick up verified, high-yield hospital duties on your schedule
-              with guaranteed payouts in ₹ INR, zero middlemen, and legitimate NMC council verification.
+              Preparing for NEET-PG or INI-CET? Pick up temporary hospital duties on your schedule
+              with transparent payouts in ₹ INR, direct hospital coordination, and demo profile verification.
             </p>
 
             {/* CTA Buttons */}
@@ -69,8 +69,8 @@ export default function Home() {
                 <div className="text-xs text-slate-500 font-medium">Custom Shift Alerts</div>
               </div>
               <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
-                <div className="text-2xl font-bold text-emerald-600">NMC ID</div>
-                <div className="text-xs text-slate-500 font-medium">Vetted Doctors</div>
+                <div className="text-2xl font-bold text-emerald-600">RBAC</div>
+                <div className="text-xs text-slate-500 font-medium">Demo Profile Approvals</div>
               </div>
             </div>
           </div>
@@ -93,10 +93,10 @@ export default function Home() {
               <div className="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-6">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">Dual Legitimacy Verification</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Role-Based Demo Verification</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Hospitals verify via Clinical Establishment Act IDs. Doctors verify via State Medical Council / NMC numbers.
-                Zero fake listings or unauthorized shifts.
+                Facilities and doctors register in a pending state and must be approved by a MedShift demo admin before
+                publishing or claiming shifts.
               </p>
             </div>
 

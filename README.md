@@ -6,10 +6,10 @@
 
 ## Core Capabilities
 
-### 1. Dual Legitimacy Onboarding & RBAC Verification
-- **Hospital / Clinic Portal (`/auth/register/hospital`)**: Captures Facility Name, Type (`CLINIC`, `NURSING_HOME`, `MULTI_SPECIALTY`), City, Full Address, Contact Person & Phone, Clinical Establishment License ID, and license file upload. Starts as `PENDING_VERIFICATION`.
-- **MBBS Doctor Portal (`/auth/register/doctor`)**: Captures Full Name, Phone/Email, City, State Medical Council / NMC Registration Number, Graduation Year, and certificate upload. Starts as `PENDING_VERIFICATION`.
-- **Admin Verification Console (`/admin`)**: Displays pending and verified facilities/doctors with 1-click **Approve (Verify)** and **Reject** actions that immediately notify the user.
+### 1. Dual Onboarding & Demo Admin Verification
+- **Hospital / Clinic Portal (`/auth/register/hospital`)**: Captures Facility Name, Type (`CLINIC`, `NURSING_HOME`, `MULTI_SPECIALTY`), City, Full Address, Contact Person & Phone, Facility License ID, and a demo license file upload. Starts as `PENDING_VERIFICATION`.
+- **MBBS Doctor Portal (`/auth/register/doctor`)**: Captures Full Name, Phone/Email, City, Medical Registration Number, Graduation Year, and a demo certificate upload. Starts as `PENDING_VERIFICATION`.
+- **Demo Admin Console (`/admin`)**: Displays pending and verified facilities/doctors with 1-click **Approve (Verify)** and **Reject** actions that immediately notify the user.
 - **Strict Enforcement**:
   - Only `VERIFIED` hospitals can publish shifts (`POST /api/hospital/shifts` enforces `403` otherwise).
   - Only `VERIFIED` doctors can claim shifts (`POST /api/doctor/apply` enforces `403` otherwise).
@@ -99,7 +99,7 @@ You can sign in at `/auth/login` or use the top **Interactive Demo Switcher** ba
 
 | Role | Account | Email | Password | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Admin** | MedShift Board | `admin@medshift.org` | `admin123` | `VERIFIED` |
+| **Admin** | MedShift Demo Admin | `admin@medshift.org` | `admin123` | `VERIFIED` |
 | **Hospital** | Vardaan Speciality Clinic | `vardaan@care.org` | `password123` | `VERIFIED` |
 | **Hospital** | Prana Emergency Clinic | `prana@care.org` | `password123` | `PENDING_VERIFICATION` |
 | **Doctor** | Dr. Rohan Mehta | `doctor.rohan@gmail.com` | `doctor123` | `VERIFIED` |

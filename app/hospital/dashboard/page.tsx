@@ -106,7 +106,7 @@ export default function HospitalDashboard() {
   const handlePostShift = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!hospital || hospital.verificationStatus !== 'VERIFIED') {
-      alert('Your hospital registration is currently PENDING_VERIFICATION. You can only post shifts once approved by the MedShift board.');
+      alert('Your hospital registration is currently PENDING_VERIFICATION. You can only post shifts once approved by a MedShift demo admin.');
       return;
     }
 
@@ -461,7 +461,7 @@ export default function HospitalDashboard() {
                                   {app.doctor.verificationStatus === 'VERIFIED' ? (
                                     <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
                                       <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                                      Verified NMC
+                                      Verified Profile
                                     </span>
                                   ) : (
                                     <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">

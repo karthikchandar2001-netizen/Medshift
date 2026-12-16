@@ -187,7 +187,7 @@ export default function DoctorJobsPage() {
             Verified Hospital Duties & Shifts
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Browse duties from verified healthcare institutions with guaranteed payouts in ₹ INR
+            Browse open duties posted by verified demo facilities with transparent ₹ INR shift payouts
           </p>
         </div>
 
@@ -217,10 +217,10 @@ export default function DoctorJobsPage() {
         <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm flex items-start gap-3 shadow-sm">
           <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold text-amber-950">Doctor Credentials Review Required to Claim</div>
+            <div className="font-bold text-amber-950">Profile Review Required to Claim</div>
             <p className="text-xs text-amber-800 mt-1">
               Your profile is currently <code className="bg-amber-200/70 px-1 py-0.5 rounded font-bold">PENDING_VERIFICATION</code>.
-              You can explore shifts and set alerts freely. To claim shifts, switch to the <strong>Admin Console</strong> from the top bar to verify your NMC license,
+              You can explore shifts and set alerts freely. To claim shifts, switch to the <strong>Admin Console</strong> from the top bar to approve your demo profile,
               or switch to <strong>Dr. Rohan (Verified)</strong>.
             </p>
           </div>
@@ -510,7 +510,7 @@ export default function DoctorJobsPage() {
                     title="Only verified doctors can claim shifts"
                     className="px-3.5 py-2 bg-slate-100 text-slate-400 border border-slate-200 rounded-xl text-xs font-bold cursor-not-allowed"
                   >
-                    Verify NMC to Claim
+                    Verify Profile to Claim
                   </button>
                 ) : (
                   <button
@@ -558,10 +558,10 @@ export default function DoctorJobsPage() {
               <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
                 <div className="font-bold flex items-center gap-1 mb-1">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  Verified Hospital Guarantee:
+                  Shift Claim Confirmation:
                 </div>
                 <div>
-                  Upon clicking confirm, your verified NMC ID will be transmitted to the facility medical superintendent.
+                  Upon clicking confirm, your verified demo profile details will be sent to the facility contact.
                   The full address and hospital contact number will be confirmed.
                 </div>
               </div>
@@ -599,7 +599,7 @@ export default function DoctorJobsPage() {
               Duty Claim Recorded!
             </h3>
             <p className="text-xs text-slate-500 text-center mb-6">
-              The hospital facility has received your application with verified NMC credentials.
+              The facility has received your application and demo profile details.
             </p>
 
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2 mb-6">

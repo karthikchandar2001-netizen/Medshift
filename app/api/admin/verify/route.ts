@@ -29,8 +29,8 @@ export async function POST(request: Request) {
           title: `Facility Verification: ${status === 'VERIFIED' ? 'Approved' : 'Updated'}`,
           message:
             status === 'VERIFIED'
-              ? `Congratulations! ${hospital.facilityName} has been verified by the MedShift Medical Board. You can now post live locum shifts.`
-              : `Your facility verification status is now ${status}. ${reason || 'Please review your uploaded documents or contact support.'}`,
+              ? `Congratulations! ${hospital.facilityName} has been approved by a MedShift demo admin. You can now post live locum shifts.`
+              : `Your facility verification status is now ${status}. ${reason || 'Please review your submitted details or contact support.'}`,
           type: 'VERIFICATION_UPDATE',
         },
       });
@@ -51,11 +51,11 @@ export async function POST(request: Request) {
       await prisma.notification.create({
         data: {
           userId: doctor.userId,
-          title: `Doctor Credentials: ${status === 'VERIFIED' ? 'Verified' : 'Updated'}`,
+          title: `Doctor Profile: ${status === 'VERIFIED' ? 'Approved' : 'Updated'}`,
           message:
             status === 'VERIFIED'
-              ? `Congratulations ${doctorDisplayName}! Your NMC credentials (${doctor.nmcNumber}) have been verified. You can now claim and accept shifts directly.`
-              : `Your medical verification status is now ${status}. ${reason || 'Please ensure your NMC / State Council ID is correct.'}`,
+              ? `Congratulations ${doctorDisplayName}! Your demo profile (${doctor.nmcNumber}) has been approved by a MedShift demo admin. You can now claim and accept shifts directly.`
+              : `Your account verification status is now ${status}. ${reason || 'Please ensure your registration ID is entered correctly.'}`,
           type: 'VERIFICATION_UPDATE',
         },
       });
